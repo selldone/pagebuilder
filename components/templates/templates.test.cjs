@@ -832,6 +832,31 @@ test("all six starter selections emit fresh native content with artwork and work
   assert.equal(f.requests.length, 0);
 });
 
+test("custom Vue defaults and fields retain values declared in the authored script", async (t) => {
+  const f = await fixture(t);
+  const { component, defaults, structure } = f.starterCode(`
+    <template><h2>{{ properties.theme.accent }}</h2></template>
+    <script>
+      const theme = { accent: "#123456" };
+      const fields = { accent: { key: "accent", type: "string" } };
+      export default {
+        props: {
+          properties: {
+            type: Object,
+            default: () => ({ theme }),
+            structure: () => fields,
+          },
+        },
+      };
+    </script>
+  `);
+
+  assert.equal(component.props.properties.default().theme.accent, "#123456");
+  const properties = JSON.parse(JSON.stringify(defaults));
+  assert.equal(component.render({ properties }, []).children, "#123456");
+  assert.equal(structure.accent?.type, "string");
+});
+
 test("starter preview shows full read-only content and restores focus without loading the catalog", async (t) => {
   const f = await fixture(t, { raw: true, clickable: true });
   assert.equal(f.requests.length, 0);

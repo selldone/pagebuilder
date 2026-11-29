@@ -186,12 +186,12 @@ export default {
         // console.log('properties',properties)
 
         if (CODE_PROPS_PROPERTIES && isObject(CODE_PROPS_PROPERTIES)) {
+          const { default: getDefaults, structure: getStructure } =
+            CODE_PROPS_PROPERTIES;
           // Default properties:
-          if (CODE_PROPS_PROPERTIES.default) {
-            // Has default value to determine the properties
-
-            let fn = new Function(`return ${CODE_PROPS_PROPERTIES.default}`)();
-            let result = fn();
+          if (typeof getDefaults === "function") {
+            // Keep values captured in the authored component script.
+            const result = getDefaults();
 
             if (result && typeof result === "object") {
               // 🦋 Set default values:
@@ -201,11 +201,8 @@ export default {
             //console.log(`Properties > Default ${properties.default}`, result);
           }
           // Structure properties: (If defined by user)
-          if (CODE_PROPS_PROPERTIES.structure) {
-            let fn = new Function(
-              `return ${CODE_PROPS_PROPERTIES.structure}`,
-            )();
-            let result = fn();
+          if (typeof getStructure === "function") {
+            const result = getStructure();
 
             if (result && typeof result === "object") {
               // 🦋 Set structure:

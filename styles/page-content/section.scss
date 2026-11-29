@@ -12,6 +12,8 @@
  * Tread carefully, for you're treading on dreams.
  */
 @use "sass:color";
+// Declare Vuetify's layer order first; the section defaults below use one of its layers.
+@use "vuetify/styles/layers";
 
 
 .page-content {
@@ -92,48 +94,52 @@
   }
 
 
-  .section {
-  z-index: 0;
-    text-align: center;
-    position: relative;
-    background-repeat: no-repeat;
-    background-size: cover;
-    object-fit: cover;
-
-    &:not(&.-no-padding){
-      padding: 20px 30px;
-    }
-
-    color: #000;
-    &.-dark{
-      color: #fff;
-    }
-
-    &-title {
-      font-size: 30px;
-      color: inherit;
-    }
-
-    &-sub-title {
-      font-size: 25px;
-      color: inherit;
-    }
-
-
-
-    .bg-video {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      z-index: -1;
-      width: 100%;
-      height: 100%;
+  // Vuetify 4 utilities are layered and no longer !important. Keep these defaults in a lower
+  // layer so classes authored on a section (pa-0, text-white, ...) still override them.
+  @layer vuetify-components {
+    .section {
+      z-index: 0;
+      text-align: center;
+      position: relative;
+      background-repeat: no-repeat;
+      background-size: cover;
       object-fit: cover;
-      border-radius: inherit;
-    }
 
+      &:not(&.-no-padding){
+        padding: 20px 30px;
+      }
+
+      color: #000;
+      &.-dark{
+        color: #fff;
+      }
+
+      &-title {
+        font-size: 30px;
+        color: inherit;
+      }
+
+      &-sub-title {
+        font-size: 25px;
+        color: inherit;
+      }
+
+
+
+      .bg-video {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: inherit;
+      }
+
+    }
   }
 
   .is-editable {
