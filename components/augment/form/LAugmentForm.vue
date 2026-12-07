@@ -20,10 +20,10 @@
           <b-product-edit-info-icon class="l-augment-form__heading-icon" name="ListTree" :size="18" />
           <div>
             <div class="l-augment-form__title-line">
-              <h2 class="l-augment-form__title">{{ $t('augment_form.refined.title') }}</h2>
+              <h2 class="l-augment-form__title">{{ refined('title') }}</h2>
               <span class="l-augment-form__count">{{ $t('augment_form.refined.count', { count: modelValue?.length || 0 }) }}</span>
             </div>
-            <p class="l-augment-form__subtitle">{{ $t('augment_form.refined.subtitle') }}</p>
+            <p class="l-augment-form__subtitle">{{ refined('subtitle') }}</p>
           </div>
         </div>
         <v-menu v-model="show_add" :disabled="form_disabled" location="bottom end">
@@ -49,8 +49,8 @@
 
       <div v-if="!modelValue?.length" class="l-augment-form__empty">
         <b-product-edit-info-icon class="l-augment-form__empty-icon" name="ListTree" :size="30" />
-        <h3>{{ $t('augment_form.refined.empty_title') }}</h3>
-        <p>{{ $t('augment_form.refined.empty_body') }}</p>
+        <h3>{{ refined('empty_title') }}</h3>
+        <p>{{ refined('empty_body') }}</p>
         <v-btn class="sd-modern-button sd-modern-button--inline" variant="text" color="primary" :disabled="form_disabled" @click="addTextItem">
           <template #prepend><b-product-edit-info-icon name="Plus" :size="16" /></template>
           {{ $t('augment_form.refined.first') }}
@@ -127,7 +127,7 @@
                 class="l-augment-form__text"
                 :value="item.value"
                 :disabled="form_disabled"
-                :placeholder="$t('augment_form.refined.text_placeholder')"
+                :placeholder="refined('text_placeholder')"
                 rows="2"
                 dir="auto"
                 @input="setDraft(item, 'value', $event.target.value)"
@@ -440,6 +440,8 @@ export default {
     loading: { type: Boolean },
     modern: { type: Boolean, default: false },
     disabled: { type: Boolean, default: false },
+    // Optional wording for the modern header, empty state and text placeholder (e.g. an included item instead of a product).
+    messages: { type: Object, default: null },
   },
 
   data: function () {
@@ -497,6 +499,9 @@ export default {
   },
 
   methods: {
+    refined(key) {
+      return this.messages?.[key] ?? this.$t(`augment_form.refined.${key}`);
+    },
     getItemId(item) {
       if (!this.item_ids.has(item)) this.item_ids.set(item, ++this.next_item_id);
       return this.item_ids.get(item);
