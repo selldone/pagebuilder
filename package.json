@@ -2,6 +2,10 @@
   "name": "@selldone/page-builder",
   "version": "1.9.0",
   "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "type": "module",
   "author": "Mehrdad Pajuhaan <mehrdad@selldone.com> (https://selldone.com)",
   "description": "Selldone in-line page builder, built with Vue3, aims to replace Webflow, Wix, and EditorX as an open-source project. It's part of the Selldone business OS platform.",
